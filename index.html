@@ -137,8 +137,7 @@ label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
         <div id="boxTroco" class="hide"><label>Troco para quanto?</label><input id="troco" inputmode="decimal" placeholder="Ex.: 100"></div>
       </div>
       <div id="boxRetirada" class="hide" style="margin-top:12px"><a class="btn out" id="mapsBtn2" target="_blank" rel="noopener">Como chegar</a></div>
-      <div style="margin-top:16px">
-        <div class="tot"><span>Subtotal</span><span id="tSub"></span></div>
+      <div style="margin-top:16px">        <div class="tot"><span>Subtotal</span><span id="tSub"></span></div>
         <div class="tot" id="rTaxa"><span>Taxa de entrega (estimada)</span><span id="tTaxa"></span></div>
         <div class="tot g"><span>Total</span><span id="tTot"></span></div>
         <p class="det hide" id="aviso">Itens e adicionais com valor a combinar não estão somados; a lanchonete confirma o valor pelo WhatsApp.</p>
@@ -199,4 +198,298 @@ const MAPS = "https://www.google.com/maps/search/?api=1&query=Av.+Fortunato+Erne
 const API = "https://script.google.com/macros/s/AKfycbzZ7ZRGVN66qE-CugN5Jppj9s2Qxn4pM31ViSKLhautBd36lgp9bUq2X05v5KdMMa7a/exec"; /* endereço do Google Apps Script (você me passa e eu coloco) */
 const HORARIO = "Todos os dias, das 19h à meia-noite";
 const TAXAS = [["Até 8 km", 5],["Acima de 8 km até 13 km", 9],["Acima de 13 km", 13]];
-const LOGO = "data:image/jpeg;base64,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
+const LOGO = "data:image/jpeg;base64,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";
+const FOTOS = [];
+
+/* Adicionais: [nome, preço]. Preço null = "valor a combinar". Troque null pelo valor, ex.: ["Bacon", 5] */
+let ADICIONAIS = [["Ovo",null],["Bacon",null],["Queijo",null],["Presunto",null],["Alface",null],["Tomate",null],["Milho",null],["Ervilha",null],["Catupiry",null]];
+
+/* ====== CARDÁPIO ======
+   Lanche: [nome, ingredientes, preço, kcal, preço do caseiro (opcional)]
+   Porção: [nome, ingredientes, null, "kcal", null, [["Meia",preço],["Inteira",preço]]]
+   ad:false = sem adicionais */
+let MENU = [];
+
+/* ====== FUNCIONAMENTO (não precisa mexer) ====== */
+const $ = id => document.getElementById(id);
+const money = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}).replace(/\u00a0/g," ");
+const kcT = v => typeof v==="string" ? v : v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+" kcal";
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let all=[];function construir(){all=[];MENU.forEach((c,ci)=>c.itens.forEach(i=>all.push({id:all.length,cat:ci,ad:c.ad!==false,nome:i[0],ing:i[1],preco:i[2],kcal:i[3],cas:i[4]||null,tam:i[5]||null,foto:i[6]||""})))}construir();
+let cart=[]; /* linhas: {k,id,cas,tam,ex,sem,obs,q} */
+let M=null;
+const wa = t => "https://wa.me/"+WHATS+(t?"?text="+encodeURIComponent(t):"");
+
+function iniciar(){
+  if(LOGO){$("logo").src=LOGO;$("logo").classList.remove("hide")}
+  if(FOTOS.length){$("gal").innerHTML=FOTOS.map((s,i)=>`<img loading="lazy" src="${s}" alt="Cardápio, página ${i+1}" onclick="zoom(this.src)">`).join("")}else{$("galVazio").classList.remove("hide")}
+  if(HORARIO){$("horario").textContent="Horário: "+HORARIO;$("horario").classList.remove("hide")}
+  $("cats").innerHTML=MENU.map((c,i)=>`<a href="#cat${i}">${esc(c.cat)}</a>`).join("")+`<a href="#entrega">Entrega</a><a href="#chegar">Como chegar</a>`;  $("taxas").innerHTML=TAXAS.map(t=>`<tr><td>${t[0]}</td><td>${money(t[1])}</td></tr>`).join("")+`<tr><td>Retirada no local</td><td>sem taxa</td></tr>`;
+  $("faixa").innerHTML=TAXAS.map((t,i)=>`<option value="${i}">${t[0]} (${money(t[1])})</option>`).join("");
+  $("endereco").textContent=ENDERECO;$("endRodape").textContent=ENDERECO;
+  ["mapsBtn","mapsBtn2"].forEach(i=>$(i).href=MAPS);
+  ["wa","waRodape"].forEach(i=>$(i).href=wa(""));
+  render();totais();
+}
+function precoCard(i){return i.tam?`<small>a partir de</small> ${money(Math.min(...i.tam.map(t=>t[1])))}`:(i.preco==null?"<small>valor a combinar</small>":money(i.preco))+(i.cas?` <small>(caseiro ${money(i.cas)})</small>`:"")}
+function render(){
+  const b=$("busca").value.trim().toLowerCase();
+  const html=MENU.map((c,ci)=>{
+    const its=all.filter(i=>i.cat===ci&&(!b||i.nome.toLowerCase().includes(b)));
+    if(!its.length)return"";
+    return `<h2 id="cat${ci}">${esc(c.cat)}</h2>`+its.map(i=>`<div class="item" onclick="abrir(${i.id})">${i.foto?`<img class="ft" loading="lazy" src="${fotoUrl(i.foto)}" alt="">`:""}<div><b>${esc(i.nome)}</b>${i.ing?`<div class="ing">${esc(i.ing)}</div>`:""}${i.kcal?`<div class="kcal">${kcT(i.kcal)}</div>`:""}<div class="preco">${precoCard(i)}</div></div><button class="btn">Adicionar</button></div>`).join("");
+  }).join("");
+  $("menu").innerHTML=html||`<p class="vazio" style="margin-top:16px">${MENU.length?"Nenhum lanche encontrado.":(window._erroMenu?"Não consegui carregar o cardápio. Atualize a página.":"Carregando cardápio…")}</p>`;
+}
+/* ---- personalizar lanche ---- */
+function semLista(i,cas){
+  const t=i.ing.replace(/\.$/,"").split(/,\s*|\s+e\s+/).map(s=>s.trim()).filter(s=>s&&!/^pão/i.test(s));
+  t.shift();
+  if(cas&&!t.some(x=>/cebola/i.test(x)))t.push("cebola roxa");
+  return t.map(s=>s.toLowerCase());
+}
+function rsem(){
+  const l=[];
+  $("semBox").innerHTML=l.length?`<label>Tirar ingredientes</label>`+l.map(s=>`<label class="chk"><input type="checkbox" ${M.sem.includes(s)?"checked":""} onchange="tg('sem','${s}',this.checked)">Sem ${esc(s)}</label>`).join(""):"";
+}
+function abrir(id){
+  const i=all[id];M={id,cas:false,tam:i.tam?0:null,ex:[],sem:[],obs:"",q:1};
+  $("mTitulo").textContent=i.nome;$("mQ").textContent=1;
+  let h=(i.foto?`<img src="${fotoUrl(i.foto,"w800")}" alt="" style="width:100%;max-height:240px;object-fit:cover;border-radius:14px;margin-top:10px">`:"")+(i.ing?`<div class="ing">${esc(i.ing)}</div>`:"")+(i.kcal?`<div class="kcal">${kcT(i.kcal)}</div>`:"");
+  if(i.cas)h+=`<label>Tipo de hambúrguer</label><div class="seg"><label><input type="radio" name="mc" checked onchange="M.cas=false;M.sem=[];rsem();preco()"><span>Industrial<br><b>${money(i.preco)}</b></span></label><label><input type="radio" name="mc" onchange="M.cas=true;M.sem=[];rsem();preco()"><span>Hambúrguer caseiro<br><b>${money(i.cas)}</b></span></label></div>`;
+  if(i.tam)h+=`<label>Tamanho</label><div class="seg">`+i.tam.map((t,k)=>`<label><input type="radio" name="mt" ${k===0?"checked":""} onchange="M.tam=${k};preco()"><span>${t[0]}<br><b>${money(t[1])}</b></span></label>`).join("")+`</div>`;
+  if(i.ad)h+=`<label>Adicionais</label>`+ADICIONAIS.map(a=>`<label class="chk"><input type="checkbox" onchange="tg('ex','${a[0]}',this.checked)">${esc(a[0])}<i>${a[1]?"+ "+money(a[1]):"valor a combinar"}</i></label>`).join("");
+  h+=`<div id="semBox"></div><label>Observação</label><textarea id="mObs" rows="2" placeholder="Ex.: sem salada, ponto da carne, capricha no molho…" oninput="M.obs=this.value"></textarea>`;
+  $("mCorpo").innerHTML=h;rsem();preco();$("ovMod").classList.add("on");
+}
+function tg(a,v,on){const s=M[a],p=s.indexOf(v);if(on&&p<0)s.push(v);if(!on&&p>=0)s.splice(p,1);preco()}
+function unit(i,c){let p=c.tam!=null?i.tam[c.tam][1]:(c.cas?i.cas:(i.preco||0));c.ex.forEach(n=>{const a=ADICIONAIS.find(x=>x[0]===n);if(a&&a[1])p+=a[1]});return p}
+function preco(){$("mAdd").textContent=all[M.id].preco==null&&!all[M.id].tam?"Adicionar":"Adicionar ("+money(unit(all[M.id],M)*M.q)+")"}
+function mq(d){M.q=Math.max(1,M.q+d);$("mQ").textContent=M.q;preco()}
+function fecharMod(){$("ovMod").classList.remove("on")}
+function addMod(){
+  const k=JSON.stringify([M.id,M.cas,M.tam,[...M.ex].sort(),[...M.sem].sort(),M.obs.trim()]);
+  const f=cart.find(l=>l.k===k);
+  if(f)f.q+=M.q;else cart.push({k,id:M.id,cas:M.cas,tam:M.tam,ex:[...M.ex],sem:[...M.sem],obs:M.obs.trim(),q:M.q});
+  fecharMod();totais();
+  const b=$("verPedido");b.style.transform="scale(1.03)";setTimeout(()=>b.style.transform="",150);
+}
+/* ---- carrinho ---- */
+const nomeL=l=>{const i=all[l.id];return i.nome+(l.cas?" (hambúrguer caseiro)":"")+(l.tam!=null?" ("+i.tam[l.tam][0]+")":"")};
+const detL=l=>{const d=[];if(l.ex.length)d.push("adicionais: "+l.ex.join(", "));if(l.sem.length)d.push("sem: "+l.sem.join(", "));if(l.obs)d.push("obs: "+l.obs);return d};
+function mudar(n,d){cart[n].q+=d;if(cart[n].q<=0)cart.splice(n,1);listar();totais()}
+function remover(n){cart.splice(n,1);listar();totais()}
+function listar(){
+  $("checkout").classList.toggle("hide",!cart.length);
+  $("cartList").innerHTML=cart.length?cart.map((l,n)=>{const i=all[l.id],d=detL(l);return `<div class="box" style="margin-bottom:10px;padding:12px"><div class="row" style="justify-content:space-between"><b>${esc(nomeL(l))}</b><span>${i.preco==null&&!i.tam?"a combinar":money(unit(i,l)*l.q)}</span></div>${d.length?`<div class="det">${esc(d.join(" | "))}</div>`:""}<div class="row" style="justify-content:space-between;margin-top:8px"><div class="q"><button onclick="mudar(${n},-1)">−</button><b>${l.q}</b><button onclick="mudar(${n},1)">+</button></div><button class="btn out" style="padding:8px 12px" onclick="remover(${n})">Remover</button></div></div>`}).join(""):`<p class="vazio">Seu pedido está vazio. Toque num lanche para adicionar.</p>`;
+}
+const sub=()=>cart.reduce((s,l)=>s+unit(all[l.id],l)*l.q,0);
+const tipo=()=>document.querySelector('input[name=tipo]:checked').value;
+const taxa=()=>tipo()==="Entrega"?TAXAS[$("faixa").value][1]:0;
+function totais(){
+  const ent=tipo()==="Entrega";
+  $("boxEntrega").classList.toggle("hide",!ent);$("boxRetirada").classList.toggle("hide",ent);$("rTaxa").classList.toggle("hide",!ent);
+  $("boxTroco").classList.toggle("hide",!(ent&&$("pag").value==="Dinheiro"));
+  const s=sub();$("tSub").textContent=money(s);$("tTaxa").textContent=money(taxa());$("tTot").textContent=money(s+taxa());
+  $("aviso").classList.toggle("hide",!cart.some(pend));
+  $("verPedido").textContent="Ver meu pedido ("+money(s)+")";
+}
+function abrirCarrinho(){listar();totais();$("ovCart").classList.add("on")}
+function fecharCarrinho(){$("ovCart").classList.remove("on")}
+function zoom(src){const im=$("lb").querySelector("img");im.classList.remove("big");im.src=src;$("lb").scrollTop=0;$("lb").classList.add("on")}
+function montar(){
+  if(!cart.length)return alert("Adicione pelo menos um lanche.");
+  const nome=$("nome").value.trim();if(!nome)return alert("Digite seu nome.");
+  const tel=$("tel").value.trim();
+  if(tipo()==="Entrega"&&tel.replace(/\D/g,"").length<10)return alert("Digite um telefone com DDD para o entregador ligar.");
+  const ent=tipo()==="Entrega";
+  let m=`*Novo pedido - ${NOME}*\nNome: ${nome}\n${tel?"Telefone: "+tel+"\n":""}Tipo: ${tipo()}\n`;
+  if(ent){
+    const rua=$("rua").value.trim(),num=$("num").value.trim(),bai=$("bairro").value.trim();
+    if(!rua||!num||!bai)return alert("Preencha rua, número e bairro.");
+    const ref=$("ref").value.trim();
+    m+=`Endereço: ${rua}, ${num} - ${bai}${ref?" - Ref.: "+ref:""}\nDistância (informada pelo cliente): ${TAXAS[$("faixa").value][0].toLowerCase()}\nRota: ${rota(rua+", "+num+", "+bai+", São José do Rio Preto - SP")}\n`;
+  }
+  m+=`\n*Itens:*\n`+cart.map(l=>{const d=detL(l);return `• ${l.q}x ${nomeL(l)} - ${all[l.id].preco==null&&!all[l.id].tam?"valor a combinar":money(unit(all[l.id],l)*l.q)}${d.length?" ("+d.join("; ")+")":""}`}).join("\n");
+  m+=`\n\nSubtotal: ${money(sub())}\n`;
+  if(ent)m+=`Taxa de entrega: ${money(taxa())}\n`;
+  m+=`*Total: ${money(sub()+taxa())}*\n`;
+  if(cart.some(pend))m+=`(há itens ou adicionais sem valor definido: confirmar o total)\n`;
+  if(ent){let p=$("pag").value;if(p==="Dinheiro"&&$("troco").value.trim())p+=" (troco para R$ "+$("troco").value.trim()+")";m+=`Pagamento: ${p}`}
+  return m;
+}
+window.alert=function(t){const e=$("erro");e.textContent=t;e.classList.remove("hide");e.scrollIntoView({block:"center"})};
+function enviar(ev){
+  $("erro").classList.add("hide");
+  const m=montar();
+  if(!m){ev.preventDefault();return false}
+  const u=wa(m);
+  $("envBtn").href=u;registrarAPI();salvarDados();salvarPedido();editandoEnd=false;
+  return true;
+}
+function copiar(){const t=$("fbTxt");t.select();t.setSelectionRange(0,99999);try{document.execCommand("copy");$("fbOk").textContent="Copiado! Cole na conversa do WhatsApp."}catch(e){$("fbOk").textContent="Segure sobre o texto e toque em Copiar."}}
+function rota(d){return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(ENDERECO)+"&destination="+encodeURIComponent(d)+"&travelmode=driving"}
+function dist(ev){
+  const r=$("rua").value.trim(),n=$("num").value.trim(),b=$("bairro").value.trim();
+  if(!r||!b){ev.preventDefault();alert("Preencha rua e bairro para ver a distância.");return false}
+  $("distBtn").href=rota(r+", "+n+", "+b+", São José do Rio Preto - SP");return true;
+}
+const LS="cherie_v1",CAMPOS=["nome","tel","rua","num","bairro","ref"];
+function ler(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}}
+function gravar(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+function salvarDados(){const o=ler();o.p={tipo:tipo(),faixa:$("faixa").value,pag:$("pag").value};CAMPOS.forEach(k=>{o.p[k]=$(k).value});gravar(o)}
+function carregarDados(){const p=ler().p;if(!p)return;CAMPOS.forEach(k=>{if(p[k])$(k).value=p[k]});if(p.faixa&&TAXAS[p.faixa])$("faixa").value=p.faixa;if(p.pag)$("pag").value=p.pag;const r=document.querySelector('input[name=tipo][value="'+p.tipo+'"]');if(r)r.checked=true;totais()}
+function salvarPedido(){
+  const o=ler(),n=new Date(),z=x=>String(x).padStart(2,"0");
+  o.h=o.h||[];
+  o.h.unshift({d:n.toLocaleDateString("pt-BR")+" "+z(n.getHours())+":"+z(n.getMinutes()),t:sub()+taxa(),l:cart.map(l=>({n:all[l.id].nome,cas:l.cas,tam:l.tam,ex:l.ex,obs:l.obs,q:l.q}))});
+  o.h=o.h.slice(0,8);gravar(o);
+}
+function repetir(n){
+  const p=(ler().h||[])[n];if(!p)return;let falta=0;
+  p.l.forEach(x=>{
+    const i=all.find(a=>a.nome===x.n);if(!i){falta++;return}
+    const ex=(x.ex||[]).filter(e=>ADICIONAIS.some(a=>a[0]===e));
+    const l={id:i.id,cas:i.cas?!!x.cas:false,tam:i.tam?(x.tam!=null&&x.tam<i.tam.length?x.tam:0):null,ex,sem:[],obs:x.obs||"",q:x.q};
+    l.k=JSON.stringify([l.id,l.cas,l.tam,[...ex].sort(),[],l.obs]);
+    const f=cart.find(c=>c.k===l.k);if(f)f.q+=l.q;else cart.push(l);
+  });
+  listar();totais();
+  if(falta)alert("Alguns itens desse pedido não estão mais no cardápio.");
+}
+function limpar(){try{localStorage.removeItem(LS)}catch(e){}CAMPOS.forEach(k=>{$(k).value=""});listar()}
+function anteriores(){
+  const o=ler(),h=o.h||[];
+  $("anteriores").innerHTML=cart.length?"":(h.length?`<label>Pedidos anteriores</label>`+h.map((p,n)=>`<div class="box" style="margin-bottom:8px;padding:12px"><div class="det">${p.d} · ${money(p.t)}</div><div>${esc(p.l.map(x=>x.q+"x "+x.n).join(", "))}</div><button class="btn out" style="margin-top:8px;padding:8px 12px" onclick="repetir(${n})">Repetir este pedido</button></div>`).join(""):"")+(o.p?`<button class="btn out" style="margin-top:8px;padding:8px 12px;width:100%" onclick="limpar()">Apagar meus dados salvos</button>`:"");}
+function pend(l){return (all[l.id].preco==null&&!all[l.id].tam)||l.ex.some(n=>{const a=ADICIONAIS.find(x=>x[0]===n);return a&&!a[1]})}
+let editandoEnd=false;
+function resumoEnd(){
+  const r=$("rua").value.trim(),n=$("num").value.trim(),b=$("bairro").value.trim(),f=$("ref").value.trim();
+  const ok=!!(r&&n&&b)&&!editandoEnd;
+  $("endResumo").classList.toggle("hide",!ok);$("endCampos").classList.toggle("hide",ok);
+  if(ok)$("endTxt").textContent=r+", "+n+" - "+b+(f?" (ref.: "+f+")":"");
+}
+function trocarEnd(){editandoEnd=true;resumoEnd();$("rua").focus()}
+const _listar=listar;listar=function(){_listar();anteriores();resumoEnd()};
+$("checkout").addEventListener("input",salvarDados);$("checkout").addEventListener("change",salvarDados);
+
+const temAPI=()=>API.indexOf("http")===0;
+let _ult=0;
+function registrarAPI(){
+  if(!temAPI()||Date.now()-_ult<8000)return;_ult=Date.now();
+  try{fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},keepalive:true,body:JSON.stringify({acao:"pedido",nome:$("nome").value.trim(),tel:$("tel").value.trim(),tipo:tipo(),pag:tipo()==="Entrega"?$("pag").value:"A combinar",total:sub()+taxa(),itens:cart.map(l=>l.q+"x "+nomeL(l)).join("; ")})})}catch(e){}
+}
+function navCats(){$("cats").innerHTML=MENU.map((c,i)=>`<a href="#cat${i}">${esc(c.cat)}</a>`).join("")+`<a href="#entrega">Entrega</a><a href="#chegar">Como chegar</a>`}
+function paraMenu(itens){
+  const m=[],idx={};
+  itens.forEach(x=>{
+    if(!(x.cat in idx)){idx[x.cat]=m.length;m.push({cat:x.cat,ad:x.ad,itens:[]})}
+    const tam=[];if(x.meia!=null)tam.push(["Meia",x.meia]);if(x.inteira!=null)tam.push(["Inteira",x.inteira]);
+    m[idx[x.cat]].itens.push([x.nome,x.ing||"",tam.length?null:x.preco,x.kcal||"",x.cas,tam.length?tam:null,x.foto||""]);
+  });
+  return m;
+}
+async function carregarMenu(){
+  if(!temAPI())return;
+  try{
+    const d=await (await fetch(API+"?acao=menu")).json();
+    if(!d.itens||!d.itens.length||cart.length)return;
+    MENU=paraMenu(d.itens);ADICIONAIS=(d.adicionais||[]).map(a=>[a.n,a.p]);
+    construir();navCats();render();
+  }catch(e){}
+  if(!MENU.length){window._erroMenu=true;render()}
+}
+/* ---- área do dono ---- */
+let SEN=null,PROD=[];
+async function api(o){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)});return r.json()}
+function dErro(t){$("dErro").textContent=t||""}
+function abrirDono(){
+  $("ovDono").classList.add("on");
+  if(!temAPI()){$("dLogin").classList.add("hide");dErro("A área do dono ainda não está ligada à planilha.");return}
+  if(SEN){mostrarPainel()}else{$("dLogin").classList.remove("hide");$("dPainel").classList.add("hide");dErro("")}
+}
+function fecharDono(){$("ovDono").classList.remove("on")}
+async function entrarDono(){
+  dErro("");const s=$("dSenha").value;if(!s)return dErro("Digite a senha.");
+  try{const d=await api({acao:"login",senha:s});if(d.erro)return dErro("Senha incorreta.");SEN=s;$("dSenha").value="";mostrarPainel()}
+  catch(e){dErro("Não consegui falar com a planilha. Tente de novo.")}
+}
+function mostrarPainel(){$("dLogin").classList.add("hide");$("dPainel").classList.remove("hide");dErro("");atalho("mes")}
+function aba(k){$("dFat").classList.toggle("hide",k!=="fat");$("dProd").classList.toggle("hide",k!=="prod");$("dAd").classList.toggle("hide",k!=="ad");if(k==="prod")carregarProd();if(k==="ad")carregarAd()}
+const z2=x=>String(x).padStart(2,"0");
+const hojeS=()=>{const d=new Date();return d.getFullYear()+"-"+z2(d.getMonth()+1)+"-"+z2(d.getDate())};
+const fmtD=s=>s.slice(8)+"/"+s.slice(5,7)+"/"+s.slice(0,4);
+function atalho(k){const h=hojeS();$("fAte").value=h;$("fDe").value=k==="hoje"?h:k==="mes"?h.slice(0,8)+"01":h.slice(0,4)+"-01-01";verFat()}
+async function verFat(){
+  let de=$("fDe").value,ate=$("fAte").value;if(de&&ate&&de>ate){const x=de;de=ate;ate=x}
+  $("fRes").innerHTML='<p class="det">Carregando…</p>';
+  try{
+    const d=await api({acao:"fat",senha:SEN,de,ate});
+    if(d.erro==="senha"){SEN=null;return abrirDono()}
+    const tk=d.qtd?d.total/d.qtd:0,pg=Object.keys(d.pag||{}).map(k=>k+" "+money(d.pag[k])).join(" · ");
+    $("fRes").innerHTML=`<div class="box" style="text-align:center"><div class="det">${de&&ate?fmtD(de)+" até "+fmtD(ate):"Período"}</div><div style="font-size:1.8rem;font-weight:800;color:var(--pri)">${money(d.total)}</div><div class="det">${d.qtd} pedido(s) · ticket médio ${money(tk)}</div><div class="det">${pg}</div></div>`+
+      (d.dias.length?d.dias.map(x=>`<div class="tot"><span>${fmtD(x.d)} <small class="det">${x.q} pedido(s)</small></span><b>${money(x.t)}</b></div>`).join(""):'<p class="det">Sem pedidos neste período.</p>')+
+      '<p class="det">Para cancelar um pedido, escreva CANCELADO na coluna status da aba Pedidos da planilha.</p>';
+  }catch(e){$("fRes").innerHTML='<p class="det">Não consegui carregar. Tente de novo.</p>'}
+}
+const nv=v=>{v=String(v).trim();v=v.includes(",")?v.replace(/\./g,"").replace(",","."):v;if(v==="")return null;const n=Number(v);return isNaN(n)?null:n};
+const vv=v=>v==null?"":String(v).replace(".",",");
+async function carregarProd(){
+  $("pLista").innerHTML='<p class="det">Carregando…</p>';
+  try{const d=await api({acao:"produtos",senha:SEN});if(d.erro==="senha"){SEN=null;return abrirDono()}PROD=d.itens;
+    $("dlCat").innerHTML=[...new Set(PROD.map(x=>x.cat))].map(c=>`<option value="${esc(c)}">`).join("");listaProd()}
+  catch(e){$("pLista").innerHTML='<p class="det">Não consegui carregar os produtos.</p>'}
+}
+function listaProd(){
+  const b=$("pBusca").value.trim().toLowerCase();
+  $("pLista").innerHTML=PROD.filter(x=>!b||x.nome.toLowerCase().includes(b)).map(x=>{
+    const tam=x.meia!=null||x.inteira!=null;
+    const campos=tam?`<div><label>Meia</label><input id="m${x.l}" inputmode="decimal" value="${vv(x.meia)}"></div><div><label>Inteira</label><input id="i${x.l}" inputmode="decimal" value="${vv(x.inteira)}"></div>`:`<div><label>Preço</label><input id="p${x.l}" inputmode="decimal" value="${vv(x.preco)}"></div>`+(x.cas!=null?`<div><label>Caseiro</label><input id="c${x.l}" inputmode="decimal" value="${vv(x.cas)}"></div>`:"");
+    return `<div class="box dp" style="${x.ativo?"":"opacity:.55"}">${x.foto?`<img class="ft" style="width:48px;height:48px;float:right" src="${fotoUrl(x.foto)}" alt="">`:""}<b>${esc(x.nome)}</b> <small class="det">${esc(x.cat)}${x.ativo?"":" · fora do cardápio"}</small><div class="g2">${campos}</div><div class="row" style="margin-top:8px;align-items:stretch"><label class="btn out" style="flex:1;padding:8px;text-align:center;margin:0">📷 ${x.foto?"Trocar foto":"Foto"}<input type="file" accept="image/*" style="display:none" onchange="enviarFoto(${x.l},this)"></label>${x.foto?`<button class="btn out" style="flex:1;padding:8px" onclick="tirarFoto(${x.l})">Sem foto</button>`:""}</div><div class="row" style="margin-top:8px"><button class="btn sec" style="flex:1;padding:8px" onclick="salvarProd(${x.l})">Salvar</button><button class="btn out" style="flex:1;padding:8px" onclick="ativoProd(${x.l},${!x.ativo})">${x.ativo?"Tirar":"Voltar"}</button></div></div>`}).join("");
+}
+async function salvarProd(l){
+  const x=PROD.find(p=>p.l===l),g=id=>$(id)?nv($(id).value):null;
+  const tam=x.meia!=null||x.inteira!=null;
+  try{const d=await api({acao:"salvar",senha:SEN,l,preco:tam?null:g("p"+l),cas:x.cas!=null?g("c"+l):null,meia:tam?g("m"+l):null,inteira:tam?g("i"+l):null});
+    if(d.erro==="senha"){SEN=null;return abrirDono()}dErro("Salvo.");carregarProd()}catch(e){dErro("Não consegui salvar.")}
+}
+async function ativoProd(l,a){try{await api({acao:"ativo",senha:SEN,l,ativo:a});carregarProd()}catch(e){dErro("Não consegui atualizar.")}}
+async function novoProd(){
+  const cat=$("nCat").value.trim(),nome=$("nNome").value.trim();if(!cat||!nome)return dErro("Preencha categoria e nome.");
+  const ex=PROD.find(p=>p.cat===cat);
+  try{await api({acao:"novo",senha:SEN,cat,nome,ing:$("nIng").value.trim(),preco:nv($("nPreco").value),cas:nv($("nCas").value),meia:nv($("nMeia").value),inteira:nv($("nInt").value),ad:ex?ex.ad:true});
+    ["nCat","nNome","nIng","nPreco","nCas","nMeia","nInt"].forEach(i=>{$(i).value=""});dErro("Produto adicionado.");carregarProd()}catch(e){dErro("Não consegui adicionar.")}
+}
+let ADS=[],_ad=null;
+async function carregarAd(){
+  $("aLista").innerHTML='<p class="det">Carregando…</p>';
+  try{const d=await api({acao:"adlist",senha:SEN});if(d.erro==="senha"){SEN=null;return abrirDono()}ADS=d.itens;listaAd()}
+  catch(e){$("aLista").innerHTML='<p class="det">Não consegui carregar os adicionais.</p>'}
+}
+function listaAd(){
+  $("aLista").innerHTML=ADS.length?ADS.map(a=>`<div class="box dp"><b>${esc(a.n)}</b><div class="g2"><div><label>Nome</label><input id="an${a.l}" value="${esc(a.n)}"></div><div><label>Preço (vazio = a combinar)</label><input id="ap${a.l}" inputmode="decimal" value="${vv(a.p)}"></div></div><div class="row" style="margin-top:8px"><button class="btn sec" style="flex:1;padding:8px" onclick="salvarAd(${a.l})">Salvar</button><button class="btn out" style="flex:1;padding:8px" onclick="apagarAd(${a.l})">Apagar</button></div></div>`).join(""):'<p class="det">Nenhum adicional cadastrado.</p>';
+}
+async function salvarAd(l){
+  const n=$("an"+l).value.trim();if(!n)return dErro("O nome não pode ficar vazio.");
+  try{const d=await api({acao:"adsalvar",senha:SEN,l,n,p:nv($("ap"+l).value)});if(d.erro==="senha"){SEN=null;return abrirDono()}dErro("Salvo.");carregarAd()}catch(e){dErro("Não consegui salvar.")}
+}
+async function novoAd(){
+  const n=$("aNome").value.trim();if(!n)return dErro("Digite o nome do adicional.");
+  try{await api({acao:"adnovo",senha:SEN,n,p:nv($("aPreco").value)});$("aNome").value="";$("aPreco").value="";dErro("Adicional adicionado.");carregarAd()}catch(e){dErro("Não consegui adicionar.")}
+}
+async function apagarAd(l){
+  if(_ad!==l){_ad=l;dErro("Toque de novo em Apagar para confirmar.");setTimeout(()=>{if(_ad===l)_ad=null},4000);return}
+  _ad=null;
+  try{await api({acao:"adapagar",senha:SEN,l});dErro("Adicional apagado.");carregarAd()}catch(e){dErro("Não consegui apagar.")}
+}
+function fotoUrl(id,w){return "https://drive.google.com/thumbnail?id="+id+"&sz="+(w||"w300")}
+function reduzir(file,max){return new Promise((ok,err)=>{const rd=new FileReader();rd.onerror=err;rd.onload=()=>{const im=new Image();im.onerror=err;im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",0.8))};im.src=rd.result};rd.readAsDataURL(file)})}
+async function enviarFoto(l,inp){const f=inp.files[0];if(!f)return;dErro("Enviando foto…");try{const img=await reduzir(f,800);const d=await api({acao:"foto",senha:SEN,l,img});if(d.erro==="senha"){SEN=null;return abrirDono()}dErro("Foto salva.");carregarProd()}catch(e){dErro("Não consegui enviar a foto.")}}
+async function tirarFoto(l){try{await api({acao:"foto",senha:SEN,l,img:""});dErro("Foto removida.");carregarProd()}catch(e){dErro("Não consegui remover a foto.")}}
+iniciar();carregarDados();resumoEnd();carregarMenu();
+</script>
+</body>
+</html>
+  
+  
+        
