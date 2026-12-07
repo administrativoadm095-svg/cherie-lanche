@@ -50,7 +50,7 @@ label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
 .chk{display:flex;align-items:center;gap:10px;margin:0;font-weight:500;padding:9px 0;border-bottom:1px solid var(--bd)}
 .chk input{width:22px;height:22px}.chk i{margin-left:auto;font-style:normal;color:var(--mut);font-size:.85rem}
 .tot{display:flex;justify-content:space-between;padding:4px 0}.tot.g{font-size:1.25rem;font-weight:800}
-.hide{display:none}#completo,#completo+section{display:none}.det{color:var(--mut);font-size:.85rem}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.atalhos{display:flex;gap:8px;margin-top:10px}.atalhos button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:600}#mais{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;width:44px;height:44px;border:0;background:none;color:#f2b632;font-size:30px;line-height:1;cursor:pointer}header{position:relative}.dp input{padding:8px}.dp label{margin:6px 0 2px;font-size:.8rem}#dPainel .seg{flex-wrap:wrap}#dPainel .seg label{flex:1 1 45%}#dPainel .seg span{padding:10px 4px;font-size:.95rem}.ft{width:72px;height:72px;object-fit:cover;border-radius:12px;flex:none}.item>div{flex:1}
+.hide{display:none}#completo,#completo+section{display:none}.det{color:var(--mut);font-size:.85rem}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.atalhos{display:flex;gap:8px;margin-top:10px}.atalhos button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:600}#mais{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;width:44px;height:44px;border:0;background:none;color:#f2b632;font-size:30px;line-height:1;cursor:pointer}header{position:relative}.dp input{padding:8px}.dp label{margin:6px 0 2px;font-size:.8rem}.status{max-width:760px;margin:10px 16px 0;padding:10px 14px;border-radius:12px;font-weight:700;text-align:center}.status.ok{background:#1a7f3722;color:#2e9d57}.status.nok{background:#c0392b22;color:#e0584a;border:1px solid #c0392b}.hl{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--bd)}.hd{width:38px;font-weight:700}.hc{display:flex;align-items:center;gap:4px;margin:0;font-size:.85rem;font-weight:500}.hc input{width:18px;height:18px}.hl input[type=time]{width:auto;flex:1;min-width:0;padding:8px 4px;font-size:.9rem}#dPainel .seg{flex-wrap:wrap}#dPainel .seg label{flex:1 1 45%}#dPainel .seg span{padding:10px 4px;font-size:.95rem}.ft{width:72px;height:72px;object-fit:cover;border-radius:12px;flex:none}.item>div{flex:1}
 #lb{overflow:auto;background:#000d;-webkit-overflow-scrolling:touch}
 #lb img{display:block;width:100%;max-width:900px;margin:0 auto}#lb img.big{width:220%;max-width:none}
 #lbx{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:60}
@@ -63,6 +63,8 @@ label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
   
   
 </header>
+
+<div id="status" class="hide"></div>
 
 <div class="nav">
   <input id="busca" type="search" placeholder="Buscar lanche pelo nome…" oninput="render()">
@@ -131,8 +133,7 @@ label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
         <label>Distância da lanchonete</label>
         <select id="faixa" onchange="totais()"></select>
         <a class="btn out" id="distBtn" style="display:block;margin-top:8px;padding:10px" target="_blank" rel="noopener" href="#" onclick="return dist(event)">Ver a distância no Google Maps</a>
-        <p class="det" style="margin:6px 0 0">Preencha rua, número e bairro, toque no botão acima, veja os km e escolha a faixa certa. A lanchonete confere a rota e confirma a taxa.</p>
-        <label>Forma de pagamento</label>
+        <p class="det" style="margin:6px 0 0">Preencha rua, número e bairro, toque no botão acima, veja os km e escolha a faixa certa. A lanchonete confere a rota e confirma a taxa.</p>        <label>Forma de pagamento</label>
         <select id="pag" onchange="totais()"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select>
         <div id="boxPix" class="box hide" style="margin-top:12px"><b>Pague com Pix</b><div id="pixTxt"></div><button class="btn out" style="margin-top:8px;padding:8px 12px" onclick="copiarPix()">Copiar chave Pix</button><div class="det" id="pixOk"></div></div>
         <div id="boxTroco" class="hide"><label>Troco para quanto?</label><input id="troco" inputmode="decimal" placeholder="Ex.: 100"></div>
@@ -153,17 +154,26 @@ label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
 
 <div class="ov" id="ovDono" onclick="if(event.target===this)fecharDono()">
   <div class="sheet">
-    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Área do dono</h2><button class="btn out" style="padding:8px 14px" onclick="fecharDono()">Fechar</button></div>    <div id="dLogin">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Área do dono</h2><button class="btn out" style="padding:8px 14px" onclick="fecharDono()">Fechar</button></div>
+    <div id="dLogin">
       <label>Senha</label><input id="dSenha" type="password" autocomplete="current-password">
       <button class="btn sec" style="width:100%;margin-top:12px" onclick="entrarDono()">Entrar</button>
     </div>
     <p class="det" id="dErro" style="color:#c0392b;font-weight:700"></p>
     <div id="dPainel" class="hide">
-      <div class="seg" style="margin-top:12px"><label><input type="radio" name="aba" checked onchange="aba('fat')"><span>Faturamento</span></label><label><input type="radio" name="aba" onchange="aba('prod')"><span>Produtos</span></label><label><input type="radio" name="aba" onchange="aba('ad')"><span>Adicionais</span></label><label><input type="radio" name="aba" onchange="aba('pix')"><span>Pix</span></label></div>
+      <div class="seg" style="margin-top:12px"><label><input type="radio" name="aba" checked onchange="aba('fat')"><span>Faturamento</span></label><label><input type="radio" name="aba" onchange="aba('prod')"><span>Produtos</span></label><label><input type="radio" name="aba" onchange="aba('ad')"><span>Adicionais</span></label><label><input type="radio" name="aba" onchange="aba('pix')"><span>Pix</span></label><label><input type="radio" name="aba" onchange="aba('hor')"><span>Horários</span></label></div>
       <div id="dFat">
         <div class="g2"><div><label>De</label><input id="fDe" type="date" onchange="verFat()"></div><div><label>Até</label><input id="fAte" type="date" onchange="verFat()"></div></div>
         <div class="atalhos"><button onclick="atalho('hoje')">Hoje</button><button onclick="atalho('mes')">Este mês</button><button onclick="atalho('ano')">Este ano</button></div>
         <div id="fRes" style="margin-top:14px"></div>
+      </div>
+      <div id="dHor" class="hide">
+        <div class="box" style="margin-top:12px"><b>Horário de funcionamento</b>
+          <div id="hLinhas"></div>
+          <label class="chk" style="margin-top:8px"><input type="checkbox" id="hPausa">Pausar pedidos agora (fechado)</label>
+          <button class="btn sec" style="width:100%;margin-top:12px" onclick="salvarHor()">Salvar horários</button>
+          <p class="det">Se o fechamento passar da meia-noite, coloque a hora normalmente (ex.: abre 19:00, fecha 01:00). Para fechar à meia-noite use 00:00. Desmarque "Aberto" nos dias sem funcionamento. Enquanto nenhum horário for salvo, o cardápio aceita pedidos o tempo todo.</p>
+        </div>
       </div>
       <div id="dPix" class="hide">
         <div class="box" style="margin-top:12px"><b>Pix para receber</b>
@@ -222,7 +232,8 @@ let MENU = [];
 /* ====== FUNCIONAMENTO (não precisa mexer) ====== */
 const $ = id => document.getElementById(id);
 const money = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}).replace(/\u00a0/g," ");
-const kcT = v => typeof v==="string" ? v : v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+" kcal";const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const kcT = v => typeof v==="string" ? v : v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+" kcal";
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let all=[];function construir(){all=[];MENU.forEach((c,ci)=>c.itens.forEach(i=>all.push({id:all.length,cat:ci,ad:c.ad!==false,nome:i[0],ing:i[1],preco:i[2],kcal:i[3],cas:i[4]||null,tam:i[5]||null,foto:i[6]||""})))}construir();
 let cart=[]; /* linhas: {k,id,cas,tam,ex,sem,obs,q} */
 let M=null;
@@ -261,7 +272,7 @@ function rsem(){
   const l=[];
   $("semBox").innerHTML=l.length?`<label>Tirar ingredientes</label>`+l.map(s=>`<label class="chk"><input type="checkbox" ${M.sem.includes(s)?"checked":""} onchange="tg('sem','${s}',this.checked)">Sem ${esc(s)}</label>`).join(""):"";
 }
-function abrir(id){
+function abrir(id){if(fechado())return;
   const i=all[id];M={id,cas:false,tam:i.tam?0:null,ex:[],sem:[],obs:"",q:1};
   $("mTitulo").textContent=i.nome;$("mQ").textContent=1;
   let h=(i.foto?`<img src="${fotoUrl(i.foto,"w800")}" alt="" style="width:100%;max-height:240px;object-fit:cover;border-radius:14px;margin-top:10px">`:"")+(i.ing?`<div class="ing">${esc(i.ing)}</div>`:"")+(i.kcal?`<div class="kcal">${kcT(i.kcal)}</div>`:"");
@@ -290,8 +301,7 @@ function mudar(n,d){cart[n].q+=d;if(cart[n].q<=0)cart.splice(n,1);listar();totai
 function remover(n){cart.splice(n,1);listar();totais()}
 function listar(){
   $("checkout").classList.toggle("hide",!cart.length);
-  $("cartList").innerHTML=cart.length?cart.map((l,n)=>{const i=all[l.id],d=detL(l);return `<div class="box" style="margin-bottom:10px;padding:12px"><div class="row" style="justify-content:space-between"><b>${esc(nomeL(l))}</b><span>${i.preco==null&&!i.tam?"a combinar":money(unit(i,l)*l.q)}</span></div>${d.length?`<div class="det">${esc(d.join(" | "))}</div>`:""}<div class="row" style="justify-content:space-between;margin-top:8px"><div class="q"><button onclick="mudar(${n},-1)">−</button><b>${l.q}</b><button onclick="mudar(${n},1)">+</button></div><button class="btn out" style="padding:8px 12px" onclick="remover(${n})">Remover</button></div></div>`}).join(""):`<p class="vazio">Seu pedido está vazio. Toque num lanche para adicionar.</p>`;
-}
+  $("cartList").innerHTML=cart.length?cart.map((l,n)=>{const i=all[l.id],d=detL(l);return `<div class="box" style="margin-bottom:10px;padding:12px"><div class="row" style="justify-content:space-between"><b>${esc(nomeL(l))}</b><span>${i.preco==null&&!i.tam?"a combinar":money(unit(i,l)*l.q)}</span></div>${d.length?`<div class="det">${esc(d.join(" | "))}</div>`:""}<div class="row" style="justify-content:space-between;margin-top:8px"><div class="q"><button onclick="mudar(${n},-1)">−</button><b>${l.q}</b><button onclick="mudar(${n},1)">+</button></div><button class="btn out" style="padding:8px 12px" onclick="remover(${n})">Remover</button></div></div>`}).join(""):`<p class="vazio">Seu pedido está vazio. Toque num lanche para adicionar.</p>`;}
 const sub=()=>cart.reduce((s,l)=>s+unit(all[l.id],l)*l.q,0);
 const tipo=()=>document.querySelector('input[name=tipo]:checked').value;
 const taxa=()=>tipo()==="Entrega"?TAXAS[$("faixa").value][1]:0;
@@ -328,7 +338,7 @@ function montar(){
   return m;
 }
 window.alert=function(t){const e=$("erro");e.textContent=t;e.classList.remove("hide");e.scrollIntoView({block:"center"})};
-function enviar(ev){
+function enviar(ev){if(estaAberto().aberto===false){ev.preventDefault();atualizarStatus();alert("Estamos fechados no momento. Veja o horário no topo da página.");return false}
   $("erro").classList.add("hide");
   const m=montar();
   if(!m){ev.preventDefault();return false}
@@ -354,7 +364,7 @@ function salvarPedido(){
   o.h.unshift({d:n.toLocaleDateString("pt-BR")+" "+z(n.getHours())+":"+z(n.getMinutes()),t:sub()+taxa(),l:cart.map(l=>({n:all[l.id].nome,cas:l.cas,tam:l.tam,ex:l.ex,obs:l.obs,q:l.q}))});
   o.h=o.h.slice(0,8);gravar(o);
 }
-function repetir(n){
+function repetir(n){if(fechado())return;
   const p=(ler().h||[])[n];if(!p)return;let falta=0;
   p.l.forEach(x=>{
     const i=all.find(a=>a.nome===x.n);if(!i){falta++;return}
@@ -373,7 +383,8 @@ function anteriores(){
 }
 function pend(l){return (all[l.id].preco==null&&!all[l.id].tam)||l.ex.some(n=>{const a=ADICIONAIS.find(x=>x[0]===n);return a&&!a[1]})}
 let editandoEnd=false;
-function resumoEnd(){  const r=$("rua").value.trim(),n=$("num").value.trim(),b=$("bairro").value.trim(),f=$("ref").value.trim();
+function resumoEnd(){
+  const r=$("rua").value.trim(),n=$("num").value.trim(),b=$("bairro").value.trim(),f=$("ref").value.trim();
   const ok=!!(r&&n&&b)&&!editandoEnd;
   $("endResumo").classList.toggle("hide",!ok);$("endCampos").classList.toggle("hide",ok);
   if(ok)$("endTxt").textContent=r+", "+n+" - "+b+(f?" (ref.: "+f+")":"");
@@ -401,7 +412,7 @@ function paraMenu(itens){
 async function carregarMenu(){
   if(!temAPI())return;
   try{
-    const d=await (await fetch(API+"?acao=menu")).json();PIX=d.pix||null;mostrarPix();
+    const d=await (await fetch(API+"?acao=menu")).json();PIX=d.pix||null;mostrarPix();HOR=d.hor?d.hor.h:null;PAUSADO=!!(d.hor&&d.hor.pausado);atualizarStatus();renderHorario();
     if(!d.itens||!d.itens.length||cart.length)return;
     MENU=paraMenu(d.itens);ADICIONAIS=(d.adicionais||[]).map(a=>[a.n,a.p]);
     construir();navCats();render();
@@ -424,7 +435,7 @@ async function entrarDono(){
   catch(e){dErro("Não consegui falar com a planilha. Tente de novo.")}
 }
 function mostrarPainel(){$("dLogin").classList.add("hide");$("dPainel").classList.remove("hide");dErro("");atalho("mes")}
-function aba(k){$("dFat").classList.toggle("hide",k!=="fat");$("dProd").classList.toggle("hide",k!=="prod");$("dAd").classList.toggle("hide",k!=="ad");$("dPix").classList.toggle("hide",k!=="pix");if(k==="prod")carregarProd();if(k==="ad")carregarAd();if(k==="pix")carregarPix()}
+function aba(k){$("dFat").classList.toggle("hide",k!=="fat");$("dProd").classList.toggle("hide",k!=="prod");$("dAd").classList.toggle("hide",k!=="ad");$("dPix").classList.toggle("hide",k!=="pix");$("dHor").classList.toggle("hide",k!=="hor");if(k==="prod")carregarProd();if(k==="ad")carregarAd();if(k==="pix")carregarPix();if(k==="hor")carregarHor()}
 const z2=x=>String(x).padStart(2,"0");
 const hojeS=()=>{const d=new Date();return d.getFullYear()+"-"+z2(d.getMonth()+1)+"-"+z2(d.getDate())};
 const fmtD=s=>s.slice(8)+"/"+s.slice(5,7)+"/"+s.slice(0,4);
@@ -445,8 +456,7 @@ const nv=v=>{v=String(v).trim();v=v.includes(",")?v.replace(/\./g,"").replace(",
 const vv=v=>v==null?"":String(v).replace(".",",");
 async function carregarProd(){
   $("pLista").innerHTML='<p class="det">Carregando…</p>';
-  try{const d=await api({acao:"produtos",senha:SEN});if(d.erro==="senha"){SEN=null;return abrirDono()}PROD=d.itens;
-    $("dlCat").innerHTML=[...new Set(PROD.map(x=>x.cat))].map(c=>`<option value="${esc(c)}">`).join("");listaProd()}
+  try{const d=await api({acao:"produtos",senha:SEN});if(d.erro==="senha"){SEN=null;return abrirDono()}PROD=d.itens;    $("dlCat").innerHTML=[...new Set(PROD.map(x=>x.cat))].map(c=>`<option value="${esc(c)}">`).join("");listaProd()}
   catch(e){$("pLista").innerHTML='<p class="det">Não consegui carregar os produtos.</p>'}
 }
 function listaProd(){
@@ -469,7 +479,7 @@ async function novoProd(){
   try{await api({acao:"novo",senha:SEN,cat,nome,ing:$("nIng").value.trim(),preco:nv($("nPreco").value),cas:nv($("nCas").value),meia:nv($("nMeia").value),inteira:nv($("nInt").value),ad:ex?ex.ad:true});
     ["nCat","nNome","nIng","nPreco","nCas","nMeia","nInt"].forEach(i=>{$(i).value=""});dErro("Produto adicionado.");carregarProd()}catch(e){dErro("Não consegui adicionar.")}
 }
-let ADS=[],_ad=null,PIX=null;
+let ADS=[],_ad=null,PIX=null,HOR=null,PAUSADO=false;
 async function carregarAd(){
   $("aLista").innerHTML='<p class="det">Carregando…</p>';
   try{const d=await api({acao:"adlist",senha:SEN});if(d.erro==="senha"){SEN=null;return abrirDono()}if(!d.itens){$("aLista").innerHTML='<p class="det">O script da planilha está desatualizado. Cole o script novo e faça Implantar → Gerenciar implantações → Nova versão.</p>';return}ADS=d.itens;listaAd()}
@@ -491,6 +501,58 @@ async function apagarAd(l){
   _ad=null;
   try{await api({acao:"adapagar",senha:SEN,l});dErro("Adicional apagado.");carregarAd()}catch(e){dErro("Não consegui apagar.")}
 }
+const DIAS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+function agoraBR(){
+  const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const g=t=>p.find(x=>x.type===t).value;
+  let h=+g("hour");if(h===24)h=0;
+  return{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),m:h*60+(+g("minute"))};
+}
+const mins=t=>{const a=String(t).split(":");return (+a[0])*60+(+a[1])};
+function estaAberto(){
+  if(PAUSADO)return{aberto:false,pausa:true};
+  if(!HOR)return{aberto:true,livre:true};
+  const n=agoraBR(),hoje=HOR[n.d],ontem=HOR[(n.d+6)%7];
+  if(hoje&&hoje.on){const a=mins(hoje.a),f=mins(hoje.f);
+    if(a<f){if(n.m>=a&&n.m<f)return{aberto:true,ate:hoje.f}}else if(n.m>=a)return{aberto:true,ate:hoje.f}}
+  if(ontem&&ontem.on){const a=mins(ontem.a),f=mins(ontem.f);if(a>f&&n.m<f)return{aberto:true,ate:ontem.f}}
+  for(let i=0;i<8;i++){const dd=(n.d+i)%7,x=HOR[dd];if(x&&x.on&&(i>0||mins(x.a)>n.m))return{aberto:false,prox:{dia:dd,i:i,a:x.a}}}
+  return{aberto:false};
+}
+function atualizarStatus(){
+  const el=$("status"),s=estaAberto();
+  if(s.livre){el.className="hide";return}
+  el.className="status "+(s.aberto?"ok":"nok");
+  if(s.aberto)el.textContent="Aberto agora, até "+s.ate+".";
+  else if(s.pausa)el.textContent="Estamos com os pedidos pausados no momento.";
+  else if(s.prox)el.textContent="Fechado agora. Abrimos "+(s.prox.i===0?"hoje":s.prox.i===1?"amanhã":"na "+DIAS[s.prox.dia])+" às "+s.prox.a+".";
+  else el.textContent="Fechado no momento.";
+}
+function fechado(){const s=estaAberto();if(s.aberto)return false;atualizarStatus();window.scrollTo({top:0,behavior:"smooth"});return true}
+function renderHorario(){
+  if(!HOR)return;const el=$("horario");
+  el.innerHTML="<b>Horário de funcionamento</b><br>"+HOR.map((x,i)=>DIAS[i]+": "+(x&&x.on?x.a+" às "+x.f:"fechado")).join("<br>");
+  el.classList.remove("hide");
+}
+function montarHor(h){
+  $("hLinhas").innerHTML=DIAS.map((n,i)=>{const x=(h&&h[i])||{on:true,a:"19:00",f:"00:00"};
+    return `<div class="hl"><span class="hd">${n}</span><label class="hc"><input type="checkbox" id="ho${i}" ${x.on?"checked":""}>Aberto</label><input type="time" id="ha${i}" value="${x.a}"><input type="time" id="hf${i}" value="${x.f}"></div>`}).join("");
+}
+async function carregarHor(){
+  try{const d=await api({acao:"horget",senha:SEN});if(d.erro==="senha"){SEN=null;return abrirDono()}
+    if(d.erro)return dErro("O script da planilha está desatualizado. Cole o script novo e faça Nova versão.");
+    montarHor(d.h);$("hPausa").checked=!!d.pausado}
+  catch(e){dErro("Não consegui carregar os horários.")}
+}
+async function salvarHor(){
+  const h=DIAS.map((n,i)=>({on:$("ho"+i).checked,a:$("ha"+i).value||"19:00",f:$("hf"+i).value||"00:00"}));
+  try{const d=await api({acao:"horsalvar",senha:SEN,h,pausado:$("hPausa").checked});
+    if(d.erro==="senha"){SEN=null;return abrirDono()}
+    if(d.erro)return dErro("O script da planilha está desatualizado. Cole o script novo e faça Nova versão.");
+    HOR=h;PAUSADO=$("hPausa").checked;atualizarStatus();renderHorario();dErro("Horários salvos.")}
+  catch(e){dErro("Não consegui salvar os horários.")}
+}
+setInterval(atualizarStatus,60000);
 function mostrarPix(){
   const ok=!!(PIX&&PIX.chave)&&tipo()==="Entrega"&&$("pag").value==="Pix";
   $("boxPix").classList.toggle("hide",!ok);
@@ -526,7 +588,4 @@ iniciar();carregarDados();resumoEnd();carregarMenu();
 
   
   
-    
-  
-  
-        
+                                                                                                                                                            
